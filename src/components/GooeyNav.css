@@ -1,0 +1,108 @@
+.gooey-nav-container {
+    position: relative;
+    width: fit-content;
+    margin: 0 auto;
+    padding: 1rem;
+    z-index: 50;
+    --color-1: #a855f7;
+    /* purple-500 */
+    --color-2: #22c55e;
+    /* green-500 */
+    --color-3: #ef4444;
+    /* red-500 */
+    --color-4: #3b82f6;
+    /* blue-500 */
+}
+
+.gooey-nav-container nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background: rgba(15, 23, 42, 0.8);
+    /* slate-900 with opacity */
+    backdrop-filter: blur(10px);
+    border-radius: 9999px;
+    position: relative;
+    z-index: 2;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.gooey-nav-container nav li {
+    position: relative;
+}
+
+.gooey-nav-container nav a {
+    display: block;
+    padding: 0.75rem 1.5rem;
+    color: #94a3b8;
+    /* slate-400 */
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s;
+    cursor: pointer;
+}
+
+.gooey-nav-container nav li.active a {
+    color: transparent;
+    /* Text becomes transparent to show the 'text' effect layer */
+}
+
+/* The moving pill effect */
+.gooey-nav-container .effect {
+    position: absolute;
+    border-radius: 9999px;
+    pointer-events: none;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.gooey-nav-container .effect.filter {
+    background: var(--color-1);
+    z-index: 1;
+    filter: url('#goo');
+    opacity: 0.8;
+}
+
+.gooey-nav-container .effect.text {
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-weight: 600;
+    background: transparent;
+}
+
+/* Particles */
+.particle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--color, white);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+
+.particle .point {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: inherit;
+    animation: fly-out var(--time) forwards;
+}
+
+@keyframes fly-out {
+    0% {
+        transform: translate(0, 0) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--end-x), var(--end-y)) scale(0);
+        opacity: 0;
+    }
+}
