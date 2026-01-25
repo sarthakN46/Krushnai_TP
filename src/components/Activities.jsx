@@ -64,18 +64,19 @@ const activities = [
 
 ];
 
+import MarqueeHeadline from './MarqueeHeadline';
+
 const Activities = () => {
     return (
-        <section id="activities" className="py-20 bg-slate-950">
+        <section id="activities" className="py-20 transition-colors duration-300">
+            <div className="w-full mb-16">
+                <MarqueeHeadline text="Our Attractions" direction="right" className="bg-brand-purple/10 border-y border-brand-purple/20" />
+            </div>
+
             <div className="container mx-auto px-6">
-                <div className="text-center mb-16">
-                    <h2 className="text-4xl md:text-5xl font-bold text-white mb-4 font-sans">
-                        OUR <span className="text-brand-purple">ATTRACTIONS</span>
-                    </h2>
-                    <p className="text-slate-400 text-lg max-w-2xl mx-auto">
-                        Explore our wide range of high-energy activities!
-                    </p>
-                </div>
+                <p className="text-slate-600 dark:text-slate-400 text-lg max-w-2xl mx-auto text-center mb-12">
+                    Explore our wide range of high-energy activities!
+                </p>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
                     {activities.map((item) => (
@@ -84,7 +85,7 @@ const Activities = () => {
                             whileHover={{
                                 y: -10,
                             }}
-                            className="bg-slate-900 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group cursor-pointer border border-white/5"
+                            className="bg-white dark:bg-slate-900 rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 group cursor-pointer border border-slate-200 dark:border-white/5"
                         >
                             {/* Image Section */}
                             <div className="h-48 overflow-hidden relative">
@@ -97,8 +98,8 @@ const Activities = () => {
                             </div>
 
                             <div className="p-6">
-                                <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
-                                <p className="text-slate-400 text-sm leading-relaxed">{item.desc}</p>
+                                <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">{item.title}</h3>
+                                <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">{item.desc}</p>
                             </div>
                         </motion.div>
                     ))}

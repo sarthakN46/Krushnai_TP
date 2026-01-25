@@ -2,11 +2,11 @@ import { Instagram, Facebook, Twitter, Mail } from 'lucide-react';
 
 const Footer = () => {
     return (
-        <footer className="bg-slate-900 text-slate-300 py-12 border-t border-slate-800">
+        <footer className="bg-slate-200 dark:bg-slate-900 text-slate-600 dark:text-slate-300 py-12 border-t border-slate-300 dark:border-slate-800 transition-colors duration-300">
             <div className="container mx-auto px-6">
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
                     <div>
-                        <h3 className="text-2xl font-bold text-white mb-4">KRUSHNAI</h3>
+                        <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">KRUSHNAI</h3>
                         <p className="mb-4">Nashik's ultimate trampoline park destination for families, friends, and fitness enthusiasts.</p>
                     </div>
 
